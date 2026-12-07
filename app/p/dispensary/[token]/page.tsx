@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import PitchPage from "@/components/pitch/PitchPage";
-import { isValidPitchToken } from "@/lib/pitch-access";
+import { checkPitchAccess } from "@/lib/pitch-access";
 import { getPitchContent } from "@/lib/pitch-content";
 import { recordPitchView } from "@/lib/pitch-views";
 
@@ -15,11 +15,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Page({ params }: { params: { token: string } }) {
-  if (!isValidPitchToken("dispensary", params.token)) notFound();
+  const access = checkPitchAccess("dispensary", params.token);
+  if (!access.ok) notFound();
 
   const content = await getPitchContent("dispensary");
   if (!content) notFound();
 
-  await recordPitchView("dispensary");
+  await recordPitchView("dispensary", access.recipient);
   return <PitchPage content={content} />;
 }

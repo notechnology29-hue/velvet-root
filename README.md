@@ -33,6 +33,9 @@ Add these in Vercel for every environment you plan to use:
 - `PITCH_DISPENSARY_TOKEN`
   - Access token for the link-only dispensary pitch page (`/p/dispensary/[token]`).
 
+- `PITCH_SPONSORS_RECIPIENTS` / `PITCH_DISPENSARY_RECIPIENTS` (optional)
+  - One link per recipient, as `label:token,label:token` (for example `sol-flower:<token>,trulieve:<token>`). Each opens the same page at `/p/<audience>/<token>` and records its label in `pitch_views.recipient` (run migration `004`). The shared token above keeps working with no label.
+
 Generate each pitch token with `openssl rand -hex 24`. Rotating a token revokes every link that used the old one.
 
 Never commit real values. `.env.example` holds placeholders only; real keys belong in Vercel environment variables and your local `.env.local`.
