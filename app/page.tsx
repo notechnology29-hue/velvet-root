@@ -70,7 +70,7 @@ export default async function HomePage() {
             <h2 className="mt-4 text-4xl md:text-5xl">The Velvetyn Gala</h2>
             <p className="mt-5 text-base md:text-lg">
               Our flagship evening arrives during Phoenix&apos;s biggest basketball weekend,
-              February 2027. Two dinner seatings, a vendor village and a headline DJ to be
+              February 2027. One dinner seating, a vendor village and a headline DJ to be
               announced. Details go first to the guest list.
             </p>
             <Link href="/apply" className="button-outline mt-8">

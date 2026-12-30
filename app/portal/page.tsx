@@ -20,7 +20,7 @@ const upcoming = [
   {
     when: "February 2027",
     name: "The Velvetyn Gala",
-    text: "Two dinner seatings, a vendor village and a headline DJ to be announced."
+    text: "One dinner seating, a vendor village and a headline DJ to be announced."
   }
 ];
 
